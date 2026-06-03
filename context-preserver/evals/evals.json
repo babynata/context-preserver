@@ -1,0 +1,23 @@
+{
+  "skill_name": "context-preserver",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "你在一个 TypeScript + React 项目中工作，当前正在重构 auth 模块。已经完成了提取登录逻辑、编写了 JWT 工具函数，下一步要抽离注册逻辑。你已经读取了 src/auth/login.ts、src/utils/jwt.ts、src/types/auth.ts 等文件，会话进行了约 25 轮。现在你说：'上下文要爆了，保存一下状态，我明天继续。'",
+      "expected_output": "技能应检测到项目根目录（通过 .git 或 package.json），在项目目录下创建 .claude/sessions/ 目录，生成包含 STATIC CONTEXT 和 DYNAMIC CONTEXT 的结构化 Markdown 状态文件，并更新索引。文件应包含项目背景（TypeScript + React）、已完成步骤（提取登录逻辑、编写 JWT 工具）、待办事项（抽离注册逻辑）。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "你正在和用户讨论一个通用技术问题（如何选择数据库），没有任何项目文件被读取，当前目录是 ~/Downloads。用户说：'我要关电脑了，保留一下我们的对话进度，下次继续讨论。'",
+      "expected_output": "技能应判断为非项目任务，保存到 ~/.claude/sessions/ 目录。状态文件应包含对话主题（数据库选择）、已讨论的要点（如对比了 PostgreSQL 和 MongoDB）、待讨论的问题（如性能、扩展性）。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "你刚刚启动了一个全新的 Claude 会话，当前目录是一个之前工作过的项目（有 .git/ 和 package.json）。用户说：'恢复我昨天保存的上下文，继续重构 auth 模块。' 假设之前已经保存了一个状态文件在 .claude/sessions/ 目录下。",
+      "expected_output": "技能应扫描项目级和用户级的会话索引，找到匹配 '重构 auth 模块' 的状态文件，展示摘要（当前任务、已完成步骤、待办），确认后加载完整的 STATIC + DYNAMIC 上下文，并立即继续任务。",
+      "files": []
+    }
+  ]
+}
